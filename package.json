@@ -1,0 +1,29 @@
+{
+  "name": "bidwave",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BidWave: a real-time, race-safe live auction and fundraising platform.",
+  "type": "module",
+  "workspaces": [
+    "server",
+    "web"
+  ],
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "dev": "concurrently -k -n server,web -c cyan,magenta \"npm run dev -w server\" \"npm run dev -w web\"",
+    "build": "npm run build -w web",
+    "start": "npm run start -w server",
+    "demo": "npm run build && npm run start",
+    "test": "npm test -w server",
+    "typecheck": "npm run typecheck -w server && npm run typecheck -w web",
+    "loadtest": "npm run loadtest -w server",
+    "check:ui": "npm run build && node --disable-warning=ExperimentalWarning e2e/ui-checks.mjs"
+  },
+  "devDependencies": {
+    "axe-core": "^4.14.1",
+    "concurrently": "^10.1.0",
+    "playwright-core": "^1.65.2"
+  }
+}
